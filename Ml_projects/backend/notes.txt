@@ -165,7 +165,7 @@ go to EC2
 click on launch instances
 name of the machine
 select operating sysytem =>Ubantuu
-instance type select 3tire eligible ==>3t.micro
+instance type select 3tire eligible ==>t3.micro
 click on the server and connect
  you get black screen 
  ==> sudo apt update
@@ -174,7 +174,7 @@ click on the server and connect
 
  Steps to instal docker on EC2
 
-==sudo atp install docker.io
+==sudo apt install docker.io
 ==>sudo usermod -aG docker $USER
 
 #o new to services create ECR repo 
@@ -185,4 +185,13 @@ go to first command
 curl"http://awscli.amazonaws.com/aws
 ==>sudo apt install unzip
 
-remainig two commands 
+remainig two commands
+
+go to IAM 
+create user in IAM
+give the policies
+create access key:
+awsscreatekey:
+
+in ECR 
+docker login 
