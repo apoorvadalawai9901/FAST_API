@@ -1,0 +1,188 @@
+
+What is Docker?
+Docker is a containerization platform used for developing,packing,shipping and running applications
+it allows applications to run an isolated environments called a container ,making development and deployment faster,consistent and efficient
+
+Why do we need Docker?
+•	Solves “works on my machine “ problem.
+•	Same app runs on any system.
+•	Faster deployment.
+•	Lightweight compared to Virtual machines.
+•	Easy Scaling and rollback
+•	Simplifies CI/CD pipelines
+
+What is container
+A container is a way to package an application with:
+Application code
+Dependencies
+Libraries
+Configuration file
+
+Benefits
+Easily sharable
+Lightweight
+
+Docker File
+A text file containing instructions to build a Docker image.
+FROM python:3.12-slim
+
+WORKDIR /APP
+
+COPY requirements.txt .
+
+RUN pip install -r requirements.txt 
+COPY . .
+
+EXPOSE 8000
+
+CMD ["uvicorn","app:app","--host","0.0.0.0"]
+
+
+Docker build –t any_name
+Docker run –p 8000:8000 imageid
+Docker ps
+Docker pull imageid
+Docker images
+
+
+
+#
+
+
+Run container
+docker run image -isolated
+
+Run with Port Mapping(access from outside)
+docker run -p 3000:3000 image-isolated
+
+Run in Background(Detached mode)
+
+
+Stop container
+docker stop contaimer-name
+Docker pull
+Download image from Docker Hubb(or regitry)
+docker pull <image-id>
+
+Docker PUSH
+login to docker Hub 
+docker login 
+build image 
+docker build -t myapp .
+
+Tag image
+docker tag myapp  username/myapp:v1.0
+
+push image
+docker push username/myapp:vv1.0
+
+Docker Networking
+
+suppose we have two containers
+
+flask container         MySQL container
+ by default,containres can be isolated from each other depending on the their nwtworks 
+ for applications to communicate properly, we can create a docker network.
+
+ check  docker networks
+ to list networks 
+ docker network list
+
+ docker --network network_name
+network creation 
+docker create network network name
+
+
+CLOUD 
+
+what is cloud?
+cloud computing means using computing resources such as servers,storages,databases,networking and applications over the internet instead of mainatining everything on your own physical computer server.
+
+Public cloud
+==> infrastructure is owned and managed by a cloud provider and shared among multiple cusomers
+ex: AWS 
+AZure
+google cloud
+
+Private cloud
+infrastructure is dedicated to one organization
+
+Cloud Services
+1. IaaS -infrastructure as a Service
+iaas provides virtualized infrastructure such as servers,storages,networking and virtual machines
+you manages:
+operating sysytem
+applications
+Runime
+databases
+
+
+Examples:AWS, EC2,,google Engine,AZureVirtual machines
+
+2. Paas-platform as a Service
+Paas provides a ready-to-use platform for developing and deploying applications.
+
+you mainly manage:
+Application
+data
+
+3. SaaS -Software as a Service
+Saas provides complete software through the internet  
+you simplay :
+use the application
+Manage your account/data/settings
+
+
+
+Deploying Static website on EC2 server
+
+Update the server
+==> Sudo apt update
+
+
+Installing the nginx
+==> Sudo apt install nginx
+
+start nginx
+==>Sudo Systemctl Start nginx
+
+Automatically start 
+==>Sudo Systemctl enable
+
+Create index.html
+==> nano index.html
+cltr+x
+y then enter
+
+
+moving index.html file to the nginix
+
+Sudo mv index.html/var/www/html
+
+
+services 
+go to EC2 
+click on launch instances
+name of the machine
+select operating sysytem =>Ubantuu
+instance type select 3tire eligible ==>3t.micro
+click on the server and connect
+ you get black screen 
+ ==> sudo apt update
+ ==>git clone repo url
+ 
+
+ Steps to instal docker on EC2
+
+==sudo atp install docker.io
+==>sudo usermod -aG docker $USER
+
+#o new to services create ECR repo 
+view push commands 
+in order to push the image toECR we need aws cli
+ig google ype:install aws click 
+go to first command 
+curl"http://awscli.amazonaws.com/aws
+==>sudo apt install unzip
+
+remainig two commands 
